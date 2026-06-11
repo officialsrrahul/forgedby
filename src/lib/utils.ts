@@ -1,7 +1,5 @@
-import { type ClassValue, clsx } from 'clsx'
-
-// Lightweight className merge utility (no tailwind-merge dep needed for v4)
-export function cn(...inputs: ClassValue[]) {
+// Lightweight className merge utility
+export function cn(...inputs: (string | undefined | null | false | 0)[]) {
   return inputs.filter(Boolean).join(' ')
 }
 
@@ -15,7 +13,7 @@ export function formatPrice(cents: number, currency = 'EUR'): string {
 
 // Truncate text
 export function truncate(str: string, length: number): string {
-  return str.length > length ? str.slice(0, length) + '…' : str
+  return str.length > length ? str.slice(0, length) + '\u2026' : str
 }
 
 // Slugify a string
