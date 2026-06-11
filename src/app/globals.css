@@ -1,11 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts */
   --font-display: 'Instrument Serif', Georgia, serif;
   --font-body: 'Work Sans', 'Helvetica Neue', sans-serif;
 
-  /* Brand colors */
   --color-brand-50: #f0fafa;
   --color-brand-100: #cedcd8;
   --color-brand-200: #9dc5c4;
@@ -17,25 +15,38 @@
   --color-brand-800: #0a2426;
   --color-brand-900: #051415;
 
-  /* Surface colors */
   --color-surface-bg: #f7f6f2;
   --color-surface-1: #f9f8f5;
   --color-surface-2: #fbfbf9;
   --color-surface-offset: #f0ede8;
   --color-surface-dynamic: #e6e4df;
 
-  /* Text colors */
   --color-text-primary: #28251d;
   --color-text-muted: #7a7974;
   --color-text-faint: #bab9b4;
 
-  /* Spacing */
   --spacing-section: clamp(3rem, 6vw, 6rem);
 }
 
-/* Dark mode overrides */
+/* Light mode (explicit) */
+:root,
+[data-theme='light'] {
+  --color-surface-bg: #f7f6f2;
+  --color-surface-1: #f9f8f5;
+  --color-surface-2: #fbfbf9;
+  --color-surface-offset: #f0ede8;
+  --color-surface-dynamic: #e6e4df;
+  --color-text-primary: #28251d;
+  --color-text-muted: #7a7974;
+  --color-text-faint: #bab9b4;
+  --color-brand-100: #cedcd8;
+  --color-brand-500: #01696f;
+  --color-brand-600: #0c4e54;
+}
+
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --color-surface-bg: #171614;
     --color-surface-1: #1c1b19;
     --color-surface-2: #201f1d;
@@ -44,8 +55,9 @@
     --color-text-primary: #cdccca;
     --color-text-muted: #797876;
     --color-text-faint: #5a5957;
+    --color-brand-100: #1e2f2e;
     --color-brand-500: #4f98a3;
-    --color-brand-600: #227f8b;
+    --color-brand-600: #7ecbd4;
   }
 }
 
@@ -58,11 +70,11 @@
   --color-text-primary: #cdccca;
   --color-text-muted: #797876;
   --color-text-faint: #5a5957;
+  --color-brand-100: #1e2f2e;
   --color-brand-500: #4f98a3;
-  --color-brand-600: #227f8b;
+  --color-brand-600: #7ecbd4;
 }
 
-/* Base reset */
 *,
 *::before,
 *::after {
@@ -84,22 +96,20 @@ body {
   background-color: var(--color-surface-bg);
   color: var(--color-text-primary);
   line-height: 1.6;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-/* Focus ring */
 :focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Selection */
 ::selection {
   background: color-mix(in oklch, var(--color-brand-500) 25%, transparent);
   color: var(--color-text-primary);
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--color-surface-dynamic); border-radius: 9999px; }
