@@ -1,0 +1,278 @@
+// ForgedBy — Prisma Schema
+// Database: Neon PostgreSQL
+// Run: npx prisma db push && npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────
+
+enum UserRole {
+  BUYER
+  ARTIST
+}
+
+enum AssetType {
+  DIGITAL
+  PHYSICAL
+  COMMISSION
+}
+
+enum CommissionStatus {
+  PENDING
+  ACCEPTED
+  IN_PROGRESS
+  IN_REVIEW
+  DELIVERED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  REFUNDED
+}
+
+// ─── User ─────────────────────────────────────────────────
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  emailVerified DateTime?
+  name          String?
+  image         String?
+  role          UserRole @default(BUYER)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Artist profile (nullable — only artists have this)
+  artistProfile ArtistProfile?
+
+  // Relations
+  assets        Asset[]        @relation("ArtistAssets")
+  orders        Order[]        @relation("BuyerOrders")
+  commissionsAsArtist Commission[] @relation("ArtistCommissions")
+  commissionsAsBuyer  Commission[] @relation("BuyerCommissions")
+  reviewsGiven  Review[]       @relation("ReviewsGiven")
+  reviewsReceived Review[]     @relation("ReviewsReceived")
+
+  // NextAuth
+  accounts      Account[]
+  sessions      Session[]
+
+  @@map("users")
+}
+
+// ─── Artist Profile ───────────────────────────────────────
+
+model ArtistProfile {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  username            String   @unique
+  bio                 String?
+  avatarUrl           String?
+  bannerUrl           String?
+  websiteUrl          String?
+  twitterUrl          String?
+  instagramUrl        String?
+
+  commissionOpen      Boolean  @default(false)
+  commissionInfo      String?  // pricing info, turnaround, etc.
+
+  followerCount       Int      @default(0)
+  totalSales          Int      @default(0)
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("artist_profiles")
+}
+
+// ─── Asset ────────────────────────────────────────────────
+
+model Asset {
+  id            String    @id @default(cuid())
+  artistId      String
+  artist        User      @relation("ArtistAssets", fields: [artistId], references: [id], onDelete: Cascade)
+
+  title         String
+  description   String?
+  type          AssetType @default(DIGITAL)
+  price         Float     // in EUR cents (e.g. 1000 = €10.00)
+  isFree        Boolean   @default(false)
+  published     Boolean   @default(false)
+
+  // Files & media
+  previewImages String[]  // public CDN URLs
+  fileUrl       String?   // private R2/S3 URL (digital only)
+  fileSize      Int?      // bytes
+  fileFormats   String[]  // e.g. ["blend", "fbx", "obj"]
+
+  // Physical product fields
+  weight        Float?    // kg (physical only)
+  dimensions    String?   // "20x30x5 cm" (physical only)
+
+  // Discovery
+  tags          String[]
+  category      String?
+  softwareTags  String[]  // e.g. ["blender", "maya", "zbrush"]
+
+  // Stats
+  downloadCount Int       @default(0)
+  viewCount     Int       @default(0)
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  orderItems    OrderItem[]
+  reviews       Review[]
+
+  @@map("assets")
+}
+
+// ─── Order ────────────────────────────────────────────────
+
+model Order {
+  id              String      @id @default(cuid())
+  buyerId         String
+  buyer           User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+
+  status          OrderStatus @default(PENDING)
+  totalAmount     Float       // EUR cents
+
+  // Stripe
+  stripeSessionId String?     @unique
+  stripePaymentId String?     @unique
+
+  // Shipping (physical orders)
+  shippingName    String?
+  shippingLine1   String?
+  shippingLine2   String?
+  shippingCity    String?
+  shippingCountry String?
+  shippingZip     String?
+  trackingNumber  String?
+  shippedAt       DateTime?
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  items           OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  assetId   String
+  asset     Asset   @relation(fields: [assetId], references: [id])
+  price     Float
+
+  // Signed download URL (generated post-payment, expires)
+  downloadUrl       String?
+  downloadExpiresAt DateTime?
+
+  @@map("order_items")
+}
+
+// ─── Commission ───────────────────────────────────────────
+
+model Commission {
+  id          String           @id @default(cuid())
+  artistId    String
+  artist      User             @relation("ArtistCommissions", fields: [artistId], references: [id])
+  buyerId     String
+  buyer       User             @relation("BuyerCommissions", fields: [buyerId], references: [id])
+
+  status      CommissionStatus @default(PENDING)
+  title       String
+  description String
+  budget      Float            // EUR cents
+  deadline    DateTime?
+
+  // Files
+  referenceImages String[]
+  deliverableUrl  String?
+
+  // Stripe escrow
+  stripePaymentId String?
+
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@map("commissions")
+}
+
+// ─── Review ───────────────────────────────────────────────
+
+model Review {
+  id         String   @id @default(cuid())
+  assetId    String?
+  asset      Asset?   @relation(fields: [assetId], references: [id])
+  reviewerId String
+  reviewer   User     @relation("ReviewsGiven", fields: [reviewerId], references: [id])
+  artistId   String
+  artist     User     @relation("ReviewsReceived", fields: [artistId], references: [id])
+
+  rating     Int      // 1–5
+  body       String?
+  verified   Boolean  @default(false) // verified purchase
+
+  createdAt  DateTime @default(now())
+
+  @@map("reviews")
+}
+
+// ─── NextAuth Tables ──────────────────────────────────────
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
