@@ -61,7 +61,6 @@ function ProductCard({ asset }: { asset: Asset }) {
         }}
         onClick={handleAdd}
       >
-        {/* Placeholder art */}
         <div
           style={{
             width: '100%',
@@ -76,7 +75,7 @@ function ProductCard({ asset }: { asset: Asset }) {
           <span style={{ fontSize: '3rem', opacity: 0.25 }}>🎨</span>
         </div>
 
-        {/* Cart overlay — slides up on hover */}
+        {/* Cart overlay */}
         <div
           style={{
             position: 'absolute',
@@ -110,12 +109,10 @@ function ProductCard({ asset }: { asset: Asset }) {
             }}
           >
             {inCart ? (
-              // Checkmark
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             ) : (
-              // Cart icon
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
@@ -127,7 +124,6 @@ function ProductCard({ asset }: { asset: Asset }) {
           </span>
         </div>
 
-        {/* "Added!" toast */}
         {added && (
           <div style={{ position:'absolute', bottom:'0.5rem', left:'50%', transform:'translateX(-50%)', background:'var(--color-brand-500)', color:'#fff', fontSize:'0.75rem', fontWeight:600, padding:'0.25rem 0.75rem', borderRadius:'9999px', whiteSpace:'nowrap', boxShadow:'0 2px 8px rgba(0,0,0,0.2)', pointerEvents:'none', animation:'fadeUp 200ms ease forwards' }}>
             ✓ Added to cart
@@ -135,7 +131,7 @@ function ProductCard({ asset }: { asset: Asset }) {
         )}
       </div>
 
-      {/* Card body */}
+      {/* Card body — price only, no button */}
       <div style={{ padding: '1rem' }}>
         <div style={{ fontSize:'0.6875rem', color:'var(--color-text-faint)', textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:'0.25rem' }}>{asset.category}</div>
         <div style={{ fontWeight:600, fontSize:'0.9375rem', marginBottom:'0.25rem' }}>{asset.title}</div>
@@ -143,25 +139,7 @@ function ProductCard({ asset }: { asset: Asset }) {
         <div style={{ display:'flex', gap:'0.375rem', flexWrap:'wrap', marginBottom:'0.75rem' }}>
           {asset.tags.map(t => <span key={t} style={{ fontSize:'0.6875rem', padding:'0.125rem 0.5rem', borderRadius:'9999px', background:'var(--color-surface-offset)', color:'var(--color-text-muted)' }}>{t}</span>)}
         </div>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-          <span style={{ fontWeight:700, fontSize:'1rem', color:'var(--color-brand-500)' }}>{asset.price}</span>
-          <button
-            onClick={handleAdd}
-            style={{
-              fontSize:'0.8125rem',
-              padding:'0.3rem 0.75rem',
-              borderRadius:'9999px',
-              background: inCart ? 'color-mix(in oklch, var(--color-brand-500) 12%, transparent)' : 'var(--color-brand-500)',
-              color: inCart ? 'var(--color-brand-500)' : '#fff',
-              border: inCart ? '1px solid color-mix(in oklch, var(--color-brand-500) 35%, transparent)' : 'none',
-              fontWeight:600,
-              cursor: inCart ? 'default' : 'pointer',
-              transition:'background 200ms ease, color 200ms ease',
-            }}
-          >
-            {inCart ? '✓ In cart' : 'Add to cart'}
-          </button>
-        </div>
+        <span style={{ fontWeight:700, fontSize:'1rem', color:'var(--color-brand-500)' }}>{asset.price}</span>
       </div>
     </div>
   )
