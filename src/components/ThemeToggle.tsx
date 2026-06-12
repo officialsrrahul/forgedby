@@ -7,13 +7,10 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    const stored = document.documentElement.getAttribute('data-theme')
-    if (stored === 'light' || stored === 'dark') {
-      setTheme(stored)
-    } else {
-      setTheme('light')
-      document.documentElement.setAttribute('data-theme', 'light')
-    }
+    const stored = typeof window !== 'undefined' ? localStorage.getItem('theme') : null
+    const resolved = (stored === 'light' || stored === 'dark') ? stored : 'light'
+    setTheme(resolved)
+    document.documentElement.setAttribute('data-theme', resolved)
     setMounted(true)
   }, [])
 
@@ -21,6 +18,7 @@ export function ThemeToggle() {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
     document.documentElement.setAttribute('data-theme', next)
+    localStorage.setItem('theme', next)
   }
 
   if (!mounted) return <div style={{ width: '64px', height: '32px' }} />

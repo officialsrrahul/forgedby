@@ -6,6 +6,11 @@ import { useState } from 'react'
 export default function SignUpPage() {
   const [accountType, setAccountType] = useState<'buyer' | 'artist'>('buyer')
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // TODO: wire up real auth
+  }
+
   return (
     <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--color-surface-bg)' }}>
       {/* Nav */}
@@ -64,7 +69,7 @@ export default function SignUpPage() {
             </button>
           </div>
 
-          <form style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, marginBottom: '0.375rem' }} htmlFor="firstName">First name</label>
