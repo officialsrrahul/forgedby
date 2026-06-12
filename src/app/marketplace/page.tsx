@@ -2,19 +2,9 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/SiteNav'
 import { MarketplaceClient } from '@/components/MarketplaceClient'
 import { ASSET_CATEGORIES } from '@/lib/constants'
+import { MOCK_ASSETS } from '@/lib/assets'
 
 export const metadata = { title: 'Marketplace' }
-
-const MOCK_ASSETS = [
-  { id: '1', title: 'Stylized Forest Pack',   artist: 'Mara Voss',   category: '3D Models',            price: '\u20ac24', priceNum: 24, tags: ['Blender', 'glb'] },
-  { id: '2', title: 'Ink Character Sheet',     artist: 'Demi Orlan',  category: 'Illustrations',         price: '\u20ac12', priceNum: 12, tags: ['Procreate', 'png'] },
-  { id: '3', title: 'Sci-Fi Texture Kit',      artist: 'Yuko Tanaka', category: 'Textures & Materials',  price: '\u20ac18', priceNum: 18, tags: ['Substance Painter', 'png'] },
-  { id: '4', title: 'Low-Poly City Set',       artist: 'Leon Brau',   category: 'Game Assets',           price: '\u20ac35', priceNum: 35, tags: ['Unity', 'fbx'] },
-  { id: '5', title: 'Rigged Mech Drone',       artist: 'Sara Melo',   category: 'Rigged Characters',     price: '\u20ac48', priceNum: 48, tags: ['Maya', 'fbx'] },
-  { id: '6', title: 'VFX Spark Particles',     artist: 'Kai Dun',     category: 'VFX & Particles',       price: '\u20ac9',  priceNum:  9, tags: ['Blender', 'blend'] },
-  { id: '7', title: 'Medieval Props Bundle',   artist: 'Anya Sev',    category: 'Props & Objects',       price: '\u20ac22', priceNum: 22, tags: ['Blender', 'obj'] },
-  { id: '8', title: 'Abstract Concept Series', artist: 'Nico Frey',   category: 'Concept Art',           price: '\u20ac15', priceNum: 15, tags: ['Photoshop', 'psd'] },
-]
 
 export default async function MarketplacePage({
   searchParams,
@@ -71,7 +61,7 @@ export default async function MarketplacePage({
       </div>
 
       <footer style={{ borderTop:'1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent)', padding:'2rem 1.5rem', maxWidth:'1200px', margin:'0 auto', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'1rem', fontSize:'0.8125rem', color:'var(--color-text-faint)' }}>
-        <span>\u00a9 2026 ForgedBy</span>
+        <span>© 2026 ForgedBy</span>
         <div style={{ display:'flex', gap:'1.5rem' }}>
           <Link href="/" style={{ color:'inherit', textDecoration:'none' }}>Home</Link>
           <Link href="/artists" style={{ color:'inherit', textDecoration:'none' }}>Artists</Link>
