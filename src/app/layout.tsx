@@ -63,6 +63,24 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${workSans.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Blocking script: sets data-theme BEFORE first paint to prevent flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem('forgedby-theme');
+                  var theme = (stored === 'dark' || stored === 'light') ? stored : 'light';
+                  document.documentElement.setAttribute('data-theme', theme);
+                } catch(e) {
+                  document.documentElement.setAttribute('data-theme', 'light');
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
       <body>
         {children}
       </body>

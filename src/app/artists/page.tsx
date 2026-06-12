@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SiteNav } from '@/components/SiteNav'
 
 export const metadata = { title: 'Artists' }
 
@@ -14,28 +15,9 @@ const MOCK_ARTISTS = [
 export default function ArtistsPage() {
   return (
     <main style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
-      {/* Nav */}
-      <nav style={{ borderBottom: '1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent)', background: 'color-mix(in oklch, var(--color-surface-bg) 92%, transparent)', backdropFilter: 'blur(12px)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', color: 'inherit' }}>
-            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-label="ForgedBy">
-              <rect x="2" y="2" width="11" height="11" rx="2" fill="currentColor" opacity="0.15" />
-              <rect x="15" y="2" width="11" height="11" rx="2" fill="currentColor" opacity="0.35" />
-              <rect x="2" y="15" width="11" height="11" rx="2" fill="currentColor" opacity="0.65" />
-              <rect x="15" y="15" width="11" height="11" rx="2" fill="var(--color-brand-500)" />
-            </svg>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem' }}>ForgedBy</span>
-          </Link>
-          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
-            <Link href="/marketplace" style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', textDecoration: 'none' }}>Marketplace</Link>
-            <Link href="/artists" style={{ fontSize: '0.875rem', color: 'var(--color-brand-500)', fontWeight: 600, textDecoration: 'none' }}>Artists</Link>
-            <Link href="/auth/signin" style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', textDecoration: 'none' }}>Sign in</Link>
-            <Link href="/auth/signup" style={{ fontSize: '0.875rem', padding: '0.375rem 0.875rem', borderRadius: '9999px', background: 'var(--color-brand-500)', color: '#fff', textDecoration: 'none', fontWeight: 500 }}>Get started</Link>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: 'clamp(2rem, 4vw, 4rem) 1.5rem' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: 'clamp(2rem, 4vw, 4rem) 1.5rem', paddingTop: 'clamp(5rem, 8vw, 7rem)' }}>
         <div style={{ marginBottom: '2.5rem' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 1rem + 2.5vw, 3.5rem)', letterSpacing: '-0.02em', marginBottom: '0.75rem' }}>Meet the artists</h1>
           <p style={{ fontSize: '1.0625rem', color: 'var(--color-text-muted)', maxWidth: '48ch' }}>Discover creators selling digital assets, taking commissions, and shipping handcrafted goods worldwide.</p>
