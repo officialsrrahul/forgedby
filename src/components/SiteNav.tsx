@@ -6,25 +6,25 @@ import { ThemeToggle } from '@/components/ThemeToggle'
 import { CartSidebar } from '@/components/CartSidebar'
 import { SITE_NAME } from '@/lib/constants'
 import { useCart } from '@/context/CartContext'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export function SiteNav() {
   const pathname = usePathname()
   const { count } = useCart()
   const [bump, setBump] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
+  const prevCountRef = useRef(count)
 
-  // Bump animation when cart count changes
+  // Bump animation + auto-open ONLY when count actually increases (item added)
   useEffect(() => {
-    if (count === 0) return
-    setBump(true)
-    const t = setTimeout(() => setBump(false), 400)
-    return () => clearTimeout(t)
-  }, [count])
-
-  // Auto-open sidebar when first item is added
-  useEffect(() => {
-    if (count > 0) setCartOpen(true)
+    if (count > prevCountRef.current) {
+      setBump(true)
+      setCartOpen(true)
+      const t = setTimeout(() => setBump(false), 400)
+      prevCountRef.current = count
+      return () => clearTimeout(t)
+    }
+    prevCountRef.current = count
   }, [count])
 
   // Close on Escape
