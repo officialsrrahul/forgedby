@@ -58,7 +58,12 @@ export default function ArtistsPage() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-faint)' }}>{artist.location} · {artist.items} assets</span>
-                <Link href="/auth/signup" style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem', borderRadius: '9999px', border: '1px solid color-mix(in oklch, var(--color-text-primary) 12%, transparent)', color: 'var(--color-text-primary)', textDecoration: 'none', fontWeight: 500 }}>View profile</Link>
+                <Link
+                  href={`/artists/${artist.id}`}
+                  style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem', borderRadius: '9999px', border: '1px solid color-mix(in oklch, var(--color-text-primary) 12%, transparent)', color: 'var(--color-text-primary)', textDecoration: 'none', fontWeight: 500 }}
+                >
+                  View profile
+                </Link>
               </div>
             </div>
           ))}
