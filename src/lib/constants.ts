@@ -3,6 +3,8 @@ export const SITE_DESCRIPTION =
   'A creator-first marketplace for artists, 3D designers, illustrators, and makers.'
 export const SITE_URL = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
 
+export const VIZVA_URL = 'https://vizva.tech'
+
 export const PLATFORM_COMMISSION_RATE = 0.15 // 15%
 
 export const ASSET_CATEGORIES = [

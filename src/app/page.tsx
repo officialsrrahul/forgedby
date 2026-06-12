@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { SiteNav } from '@/components/SiteNav'
-import { SITE_NAME, SITE_DESCRIPTION, ASSET_CATEGORIES } from '@/lib/constants'
+import { SITE_NAME, SITE_DESCRIPTION, ASSET_CATEGORIES, VIZVA_URL } from '@/lib/constants'
 
 const SHOWCASE_ITEMS = [
   { label: 'Stylized Forest Pack', artist: 'Mara Voss', cat: '3D Models', color: '#2e8488' },
@@ -69,7 +69,7 @@ export default function HomePage() {
     <main style={{ minHeight: '100vh', background: 'var(--color-surface-bg)', overflow: 'hidden' }}>
       <SiteNav />
 
-      {/* Hero — push content below fixed nav */}
+      {/* Hero */}
       <section style={{ position: 'relative', padding: 'clamp(7rem, 12vw, 10rem) 1.5rem 0', maxWidth: '900px', margin: '0 auto' }}>
         <PaisleyDecor style={{ top: '-20px', left: '-120px', width: '220px', transform: 'rotate(-15deg)' }} />
         <PaisleyDecor style={{ bottom: '-60px', left: '-80px', width: '180px', transform: 'rotate(25deg) scaleX(-1)' }} />
@@ -170,7 +170,22 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer style={{ borderTop: '1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent)', padding: '2rem 1.5rem', maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', fontSize: '0.8125rem', color: 'var(--color-text-faint)' }}>
-        <span>\u00A9 2026 ForgedBy. Built by artists, for artists.</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+          <span>© 2026 ForgedBy. Built by artists, for artists.</span>
+          <span>
+            A product by{' '}
+            <a
+              href={VIZVA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--color-text-muted)', textDecoration: 'none', fontWeight: 600, transition: 'color 180ms ease' }}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-brand-500)')}
+              onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+            >
+              Vizva.Tech
+            </a>
+          </span>
+        </div>
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <Link href="/marketplace" style={{ color: 'inherit', textDecoration: 'none' }}>Marketplace</Link>
           <Link href="/artists" style={{ color: 'inherit', textDecoration: 'none' }}>Artists</Link>
