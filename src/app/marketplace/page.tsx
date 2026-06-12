@@ -14,7 +14,18 @@ const MOCK_ASSETS = [
   { id: '8', title: 'Abstract Concept Series', artist: 'Nico Frey', category: 'Concept Art', price: '€15', tags: ['Photoshop', 'psd'] },
 ]
 
-export default function MarketplacePage() {
+export default async function MarketplacePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>
+}) {
+  const { category } = await searchParams
+  const activeCategory = category ?? null
+
+  const filteredAssets = activeCategory
+    ? MOCK_ASSETS.filter((a) => a.category === activeCategory)
+    : MOCK_ASSETS
+
   return (
     <main style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       {/* Nav */}
@@ -43,40 +54,83 @@ export default function MarketplacePage() {
         <aside>
           <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-faint)', marginBottom: '0.75rem' }}>Categories</p>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.125rem' }}>
-            <Link href="/marketplace" style={{ padding: '0.375rem 0.625rem', borderRadius: '0.5rem', fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-brand-500)', background: 'var(--color-brand-100)', textDecoration: 'none' }}>All assets</Link>
-            {ASSET_CATEGORIES.map((cat) => (
-              <Link key={cat} href={`/marketplace?category=${encodeURIComponent(cat)}`} style={{ padding: '0.375rem 0.625rem', borderRadius: '0.5rem', fontSize: '0.875rem', color: 'var(--color-text-muted)', textDecoration: 'none' }}>{cat}</Link>
-            ))}
+            <Link
+              href="/marketplace"
+              style={{
+                padding: '0.375rem 0.625rem',
+                borderRadius: '0.5rem',
+                fontSize: '0.875rem',
+                fontWeight: activeCategory === null ? 600 : 400,
+                color: activeCategory === null ? 'var(--color-brand-500)' : 'var(--color-text-muted)',
+                background: activeCategory === null ? 'var(--color-brand-100)' : 'transparent',
+                textDecoration: 'none',
+              }}
+            >
+              All assets
+            </Link>
+            {ASSET_CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat
+              return (
+                <Link
+                  key={cat}
+                  href={`/marketplace?category=${encodeURIComponent(cat)}`}
+                  style={{
+                    padding: '0.375rem 0.625rem',
+                    borderRadius: '0.5rem',
+                    fontSize: '0.875rem',
+                    fontWeight: isActive ? 600 : 400,
+                    color: isActive ? 'var(--color-brand-500)' : 'var(--color-text-muted)',
+                    background: isActive ? 'var(--color-brand-100)' : 'transparent',
+                    textDecoration: 'none',
+                    border: isActive ? '1px solid color-mix(in oklch, var(--color-brand-500) 25%, transparent)' : '1px solid transparent',
+                  }}
+                >
+                  {cat}
+                </Link>
+              )
+            })}
           </nav>
         </aside>
 
         {/* Grid */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 1rem + 1.5vw, 2.25rem)' }}>All Assets</h1>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-faint)' }}>{MOCK_ASSETS.length} items</span>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 1rem + 1.5vw, 2.25rem)' }}>
+              {activeCategory ?? 'All Assets'}
+            </h1>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-faint)' }}>{filteredAssets.length} items</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: '1.25rem' }}>
-            {MOCK_ASSETS.map((asset) => (
-              <div key={asset.id} style={{ background: 'var(--color-surface-1)', border: '1px solid color-mix(in oklch, var(--color-text-primary) 7%, transparent)', borderRadius: '0.875rem', overflow: 'hidden' }}>
-                <div style={{ aspectRatio: '4/3', background: 'var(--color-surface-offset)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span style={{ fontSize: '2.5rem', opacity: 0.3 }}>🎨</span>
-                </div>
-                <div style={{ padding: '1rem' }}>
-                  <div style={{ fontSize: '0.6875rem', color: 'var(--color-text-faint)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>{asset.category}</div>
-                  <div style={{ fontWeight: 600, fontSize: '0.9375rem', marginBottom: '0.25rem' }}>{asset.title}</div>
-                  <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>by {asset.artist}</div>
-                  <div style={{ display: 'flex', gap: '0.375rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
-                    {asset.tags.map(t => <span key={t} style={{ fontSize: '0.6875rem', padding: '0.125rem 0.5rem', borderRadius: '9999px', background: 'var(--color-surface-offset)', color: 'var(--color-text-muted)' }}>{t}</span>)}
+
+          {filteredAssets.length === 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '5rem 2rem', color: 'var(--color-text-muted)', textAlign: 'center' }}>
+              <span style={{ fontSize: '3rem', marginBottom: '1rem', opacity: 0.3 }}>🎨</span>
+              <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>No assets in this category yet</p>
+              <p style={{ fontSize: '0.875rem' }}>Check back soon or browse all assets.</p>
+              <Link href="/marketplace" style={{ marginTop: '1.25rem', fontSize: '0.875rem', color: 'var(--color-brand-500)', textDecoration: 'none', fontWeight: 500 }}>View all assets →</Link>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: '1.25rem' }}>
+              {filteredAssets.map((asset) => (
+                <div key={asset.id} style={{ background: 'var(--color-surface-1)', border: '1px solid color-mix(in oklch, var(--color-text-primary) 7%, transparent)', borderRadius: '0.875rem', overflow: 'hidden' }}>
+                  <div style={{ aspectRatio: '4/3', background: 'var(--color-surface-offset)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <span style={{ fontSize: '2.5rem', opacity: 0.3 }}>🎨</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--color-brand-500)' }}>{asset.price}</span>
-                    <Link href={`/auth/signup`} style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem', borderRadius: '9999px', background: 'var(--color-brand-500)', color: '#fff', textDecoration: 'none', fontWeight: 500 }}>Buy</Link>
+                  <div style={{ padding: '1rem' }}>
+                    <div style={{ fontSize: '0.6875rem', color: 'var(--color-text-faint)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>{asset.category}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.9375rem', marginBottom: '0.25rem' }}>{asset.title}</div>
+                    <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>by {asset.artist}</div>
+                    <div style={{ display: 'flex', gap: '0.375rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+                      {asset.tags.map(t => <span key={t} style={{ fontSize: '0.6875rem', padding: '0.125rem 0.5rem', borderRadius: '9999px', background: 'var(--color-surface-offset)', color: 'var(--color-text-muted)' }}>{t}</span>)}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--color-brand-500)' }}>{asset.price}</span>
+                      <Link href="/auth/signup" style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem', borderRadius: '9999px', background: 'var(--color-brand-500)', color: '#fff', textDecoration: 'none', fontWeight: 500 }}>Buy</Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
