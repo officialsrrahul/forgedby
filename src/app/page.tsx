@@ -169,18 +169,27 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
+      <style>{`
+        .vizva-link {
+          color: var(--color-text-muted);
+          text-decoration: none;
+          font-weight: 600;
+          transition: color 180ms ease;
+        }
+        .vizva-link:hover {
+          color: var(--color-brand-500);
+        }
+      `}</style>
       <footer style={{ borderTop: '1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent)', padding: '2rem 1.5rem', maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', fontSize: '0.8125rem', color: 'var(--color-text-faint)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-          <span>© 2026 ForgedBy. Built by artists, for artists.</span>
+          <span>\u00a9 2026 ForgedBy. Built by artists, for artists.</span>
           <span>
             A product by{' '}
             <a
               href={VIZVA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--color-text-muted)', textDecoration: 'none', fontWeight: 600, transition: 'color 180ms ease' }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-brand-500)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+              className="vizva-link"
             >
               Vizva.Tech
             </a>
