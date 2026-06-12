@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { SiteNav } from '@/components/SiteNav'
 import { SITE_NAME, SITE_DESCRIPTION, ASSET_CATEGORIES } from '@/lib/constants'
 
 const SHOWCASE_ITEMS = [
@@ -15,7 +15,6 @@ const SHOWCASE_ITEMS = [
   { label: 'Handpainted Foliage', artist: 'Elsa Nord', cat: 'Textures', color: '#2e8a5a' },
 ]
 
-// Paisley-inspired SVG decoration — inline, uses currentColor at low opacity
 function PaisleyDecor({ style }: { style: React.CSSProperties }) {
   return (
     <svg
@@ -31,44 +30,32 @@ function PaisleyDecor({ style }: { style: React.CSSProperties }) {
         ...style,
       }}
     >
-      {/* Main teardrop body */}
       <path d="M100 220 C40 200 10 155 15 105 C20 55 55 20 100 15 C145 20 180 55 185 105 C190 155 160 200 100 220Z" stroke="currentColor" strokeWidth="1.5" fill="none" />
-      {/* Inner teardrop */}
       <path d="M100 195 C55 178 32 143 36 103 C40 63 68 36 100 32 C132 36 160 63 164 103 C168 143 145 178 100 195Z" stroke="currentColor" strokeWidth="1" fill="none" />
-      {/* Spiral curl at top */}
       <path d="M100 15 C100 15 115 5 125 8 C138 12 142 25 135 35 C128 45 115 45 108 38 C101 31 103 20 110 18 C117 16 122 22 118 28" stroke="currentColor" strokeWidth="1" fill="none" />
-      {/* Decorative leaf on left */}
       <path d="M15 105 C5 95 2 75 10 65 C18 55 30 58 34 70 C38 82 30 95 18 98" stroke="currentColor" strokeWidth="1" fill="none" />
       <path d="M10 65 C15 60 22 62 25 68" stroke="currentColor" strokeWidth="0.8" fill="none" />
-      {/* Decorative leaf on right */}
       <path d="M185 105 C195 95 198 75 190 65 C182 55 170 58 166 70 C162 82 170 95 182 98" stroke="currentColor" strokeWidth="1" fill="none" />
       <path d="M190 65 C185 60 178 62 175 68" stroke="currentColor" strokeWidth="0.8" fill="none" />
-      {/* Petals / radiating lines from center top */}
       <path d="M100 15 L95 35 M100 15 L105 35 M100 15 L88 32 M100 15 L112 32" stroke="currentColor" strokeWidth="0.7" />
-      {/* Inner floral center */}
       <circle cx="100" cy="115" r="22" stroke="currentColor" strokeWidth="1" fill="none" />
       <circle cx="100" cy="115" r="14" stroke="currentColor" strokeWidth="0.8" fill="none" />
       <circle cx="100" cy="115" r="6" stroke="currentColor" strokeWidth="0.8" fill="none" />
-      {/* Petal lines from inner circle */}
       <path d="M100 93 L100 101 M107 95 L104 102 M113 101 L107 106 M115 109 L108 110 M113 117 L107 114 M107 124 L104 118 M100 126 L100 118 M93 124 L96 118 M87 117 L94 114 M85 109 L92 110 M87 101 L93 106 M93 95 L96 102" stroke="currentColor" strokeWidth="0.7" />
-      {/* Small decorative dots */}
       <circle cx="100" cy="40" r="2" fill="currentColor" />
       <circle cx="85" cy="50" r="1.5" fill="currentColor" />
       <circle cx="115" cy="50" r="1.5" fill="currentColor" />
       <circle cx="75" cy="70" r="1.2" fill="currentColor" />
       <circle cx="125" cy="70" r="1.2" fill="currentColor" />
-      {/* Outer leaf sprays */}
       <path d="M50 185 C45 192 38 195 35 190 C32 185 36 178 43 177" stroke="currentColor" strokeWidth="0.8" fill="none" />
       <path d="M150 185 C155 192 162 195 165 190 C168 185 164 178 157 177" stroke="currentColor" strokeWidth="0.8" fill="none" />
       <path d="M70 215 C65 225 58 228 56 222 C54 216 60 210 67 212" stroke="currentColor" strokeWidth="0.8" fill="none" />
       <path d="M130 215 C135 225 142 228 144 222 C146 216 140 210 133 212" stroke="currentColor" strokeWidth="0.8" fill="none" />
-      {/* Tiny flower at bottom */}
       <circle cx="100" cy="238" r="4" stroke="currentColor" strokeWidth="0.8" fill="none" />
       <path d="M100 230 C100 230 104 234 100 238 C96 234 100 230 100 230Z" stroke="currentColor" strokeWidth="0.7" fill="none" />
       <path d="M108 238 C108 238 104 242 100 238 C104 234 108 238 108 238Z" stroke="currentColor" strokeWidth="0.7" fill="none" />
       <path d="M92 238 C92 238 96 242 100 238 C96 234 92 238 92 238Z" stroke="currentColor" strokeWidth="0.7" fill="none" />
       <path d="M100 246 C100 246 96 242 100 238 C104 242 100 246 100 246Z" stroke="currentColor" strokeWidth="0.7" fill="none" />
-      {/* Hatching lines inside body */}
       <path d="M55 80 C60 75 70 73 75 78" stroke="currentColor" strokeWidth="0.6" fill="none" />
       <path d="M55 90 C63 84 74 83 78 89" stroke="currentColor" strokeWidth="0.6" fill="none" />
       <path d="M145 80 C140 75 130 73 125 78" stroke="currentColor" strokeWidth="0.6" fill="none" />
@@ -80,37 +67,13 @@ function PaisleyDecor({ style }: { style: React.CSSProperties }) {
 export default function HomePage() {
   return (
     <main style={{ minHeight: '100vh', background: 'var(--color-surface-bg)', overflow: 'hidden' }}>
-      {/* Nav */}
-      <nav style={{ borderBottom: '1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent)', background: 'color-mix(in oklch, var(--color-surface-bg) 90%, transparent)', backdropFilter: 'blur(12px)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', color: 'inherit' }}>
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="ForgedBy logo">
-              <rect x="2" y="2" width="11" height="11" rx="2" fill="currentColor" opacity="0.15" />
-              <rect x="15" y="2" width="11" height="11" rx="2" fill="currentColor" opacity="0.35" />
-              <rect x="2" y="15" width="11" height="11" rx="2" fill="currentColor" opacity="0.65" />
-              <rect x="15" y="15" width="11" height="11" rx="2" fill="var(--color-brand-500)" />
-            </svg>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', letterSpacing: '-0.01em' }}>{SITE_NAME}</span>
-          </Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-            <Link href="/marketplace" style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', textDecoration: 'none' }}>Marketplace</Link>
-            <Link href="/artists" style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', textDecoration: 'none' }}>Artists</Link>
-            <Link href="/auth/signin" style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', textDecoration: 'none' }}>Sign in</Link>
-            <ThemeToggle />
-            <Link href="/auth/signup" style={{ fontSize: '0.875rem', padding: '0.375rem 0.875rem', borderRadius: '9999px', background: 'var(--color-brand-500)', color: '#fff', textDecoration: 'none', fontWeight: 500 }}>Get started</Link>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
-      {/* Hero — with paisley corner decorations */}
-      <section style={{ position: 'relative', padding: 'clamp(4rem, 8vw, 8rem) 1.5rem 0', maxWidth: '900px', margin: '0 auto' }}>
-        {/* Corner 1 — top left */}
+      {/* Hero — push content below fixed nav */}
+      <section style={{ position: 'relative', padding: 'clamp(7rem, 12vw, 10rem) 1.5rem 0', maxWidth: '900px', margin: '0 auto' }}>
         <PaisleyDecor style={{ top: '-20px', left: '-120px', width: '220px', transform: 'rotate(-15deg)' }} />
-        {/* Corner 2 — bottom left */}
         <PaisleyDecor style={{ bottom: '-60px', left: '-80px', width: '180px', transform: 'rotate(25deg) scaleX(-1)' }} />
-        {/* Corner 3 — top right */}
         <PaisleyDecor style={{ top: '-10px', right: '-130px', width: '240px', transform: 'rotate(20deg) scaleX(-1)' }} />
-        {/* Corner 4 — bottom right */}
         <PaisleyDecor style={{ bottom: '-40px', right: '-90px', width: '190px', transform: 'rotate(-10deg)' }} />
 
         <div style={{ display: 'inline-block', padding: '0.25rem 0.75rem', borderRadius: '9999px', background: 'var(--color-brand-100)', color: 'var(--color-brand-600)', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1.5rem' }}>Now in development</div>
